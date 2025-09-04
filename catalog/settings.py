@@ -133,8 +133,7 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
-STATIC_ROOT = BASE_DIR / 'static_web'
-
+STATIC_ROOT = BASE_DIR / "static_web" 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
@@ -144,6 +143,6 @@ MEDIA_URL = '/media/'
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
 CRISPY_ALLOWED_TEMPLATE_PACKS = ['bootstrap4']
 
-LOGIN_REDIRECT_URL = 'clothing-list'
-LOGOUT_REDIRECT_URL = 'photos'
+# LOGIN_REDIRECT_URL será determinado dinamicamente pela CustomLoginView
+LOGOUT_REDIRECT_URL = 'index'
 LOGIN_URL = 'login'

@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils import timezone
 
 class Admin(models.Model):
     usuario = models.OneToOneField(
@@ -30,6 +31,8 @@ class Clothing(models.Model):
     size = models.CharField(max_length=10, verbose_name="tamanho")
     color = models.CharField(max_length=20, verbose_name="cor")
     value = models.DecimalField(max_digits=8, decimal_places=2, verbose_name="valor")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="criado em")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="atualizado em")
     
     category = models.ForeignKey('Category', on_delete=models.PROTECT, verbose_name="categoria")
     admin = models.ForeignKey('Admin', on_delete=models.PROTECT, verbose_name="autor")
@@ -39,7 +42,7 @@ class Clothing(models.Model):
     
     class Meta:
         verbose_name = "Roupas"
-        ordering = ["category", "name"]
+        ordering = ["-created_at", "category", "name"]
 
 class ClothingImages(models.Model):
     clothing = models.ForeignKey('Clothing', on_delete=models.CASCADE, related_name='images', null=True, blank=True, verbose_name="roupa")
@@ -53,8 +56,11 @@ class ClothingImages(models.Model):
 
 class Category(models.Model):
     name = models.CharField(max_length=255, verbose_name="nome")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="criado em")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="atualizado em")
+    admin = models.ForeignKey('Admin', on_delete=models.PROTECT, verbose_name="autor")
     def __str__(self):
         return self.name
     class Meta:
         verbose_name = "Categoria"
-        ordering = ["name"]
+        ordering = ["-created_at", "name"]

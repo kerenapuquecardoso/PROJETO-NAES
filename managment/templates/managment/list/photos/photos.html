@@ -2,6 +2,47 @@
 {% load static %}
 
 {% block conteudo %}
+  <style>
+    /* CSS inline para forçar aplicação das mudanças */
+    .portfolio-modal .modal-dialog {
+      margin: 1rem auto !important;
+      max-width: 500px !important;
+      width: auto !important;
+    }
+    .portfolio-modal .modal-content {
+      padding: 1rem !important;
+      text-align: center;
+      border-radius: 8px !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+    .portfolio-modal .container {
+      max-width: none !important;
+      padding: 0 !important;
+    }
+    .portfolio-modal .row {
+      margin: 0 !important;
+    }
+    .portfolio-modal .row.justify-content-center {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .portfolio-modal .col-md-6 {
+      max-width: 100% !important;
+      padding: 0 !important;
+    }
+    .portfolio-modal .modal-body {
+      padding: 0 !important;
+    }
+    .portfolio-modal .carousel-item img,
+    .portfolio-modal .img-fluid {
+      max-height: 580px !important;
+      border-radius: 8px !important;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+   
+  </style>
+  
   <section class="page-section bg-light" id="portfolio">
     <div class="container">
       <div class="text-center">
@@ -9,26 +50,34 @@
         <h3 class="section-subheading text-muted">Tecendo sonhos com elegância, amor e dedicação desde 1985.</h3>
       </div>
       <div class="row">
-        {% for object in object_list %}
+        {% for clothing in clothing_list %}
           <div class="col-lg-4 col-sm-6 mb-4 mb-lg-0">
             <div class="portfolio-item">
-              <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal{{ object.id }}">
+              <a class="portfolio-link" data-bs-toggle="modal" href="#portfolioModal{{ clothing.id }}">
                 <div class="portfolio-hover">
                   <div class="portfolio-hover-content">
-                    <i class="fas fa-plus fa-3x"></i>
+                    {% if clothing.images.count > 1 %}
+                      <i class="fas fa-images fa-2x"></i>
+                      <p class="text-white mt-2">{{ clothing.images.count }} fotos</p>
+                    {% else %}
+                      <i class="fas fa-plus fa-3x"></i>
+                    {% endif %}
                   </div>
                 </div>
-                <img src="{{ object.image_url }}" class="img-fluid" alt="Imagem" />
+                <img src="{{ clothing.images.first.image_url }}" 
+                     class="img-fluid" 
+                     alt="{{ clothing.name }}"
+                     style="width: 100%; height: 480px; object-fit: cover;" />
               </a>
               <div class="portfolio-caption">
-                <div class="portfolio-caption-heading">{{ object.clothing.name }}</div>
-                <div class="portfolio-caption-subheading text-muted">{{ object.clothing.value }}</div>
+                <div class="portfolio-caption-heading">{{ clothing.name }}</div>
+                <div class="portfolio-caption-subheading text-muted">R$ {{ clothing.value }}</div>
               </div>
             </div>
           </div>
 
           {% comment %}pop up{% endcomment %}
-          <div class="portfolio-modal modal fade" id="portfolioModal{{ object.id }}" tabindex="-1" role="dialog" aria-hidden="true">
+          <div class="portfolio-modal modal fade" id="portfolioModal{{ clothing.id }}" role="dialog" aria-hidden="true">
             <div class="modal-dialog">
               <div class="modal-content">
                 <div class="close-modal" data-bs-dismiss="modal">
@@ -36,33 +85,97 @@
                 </div>
                 <div class="container">
                   <div class="row justify-content-center">
-                    <div class="col-lg-8">
+                    <div class="col-md-10">
                       <div class="modal-body">
-                        <h2 class="text-uppercase">{{ object.clothing.name }}</h2>
-                        <img class="img-fluid d-block mx-auto" src="{{ object.image_url }}" alt="..." />
-                        <p>{{ object.clothing.description }}</p>
-                        <ul class="list-inline">
-                          <li>
-                            <strong>Tamanho:</strong>
-                            {{ object.clothing.size }}
-                          </li>
-                          <li>
-                            <strong>Cor:</strong>
-                            {{ object.clothing.color }}
-                          </li>
-                          <li>
-                            <strong>Categoria:</strong>
-                            {{ object.clothing.category }}
-                          </li>
-                          <li>
-                            <strong>Valor:</strong>
-                            {{ object.clothing.value }}
-                          </li>
-                        </ul>
-                        <button class="btn btn-primary btn-xl text-uppercase" data-bs-dismiss="modal" type="button">
-                          <i class="fas fa-xmark me-1"></i>
-                          fechar
-                        </button>
+                        <h2 class="text-uppercase text-center">{{ clothing.name }}</h2>
+                        
+                        {% if clothing.images.count > 1 %}
+                          <!-- Carrossel para múltiplas imagens -->
+                          <div id="carousel{{ clothing.id }}" class="carousel slide mb-3" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                              {% for image in clothing.images.all %}
+                              <button type="button" 
+                                      data-bs-target="#carousel{{ clothing.id }}" 
+                                      data-bs-slide-to="{{ forloop.counter0 }}" 
+                                      class="{% if forloop.first %}active{% endif %}"
+                                      aria-label="Slide {{ forloop.counter }}"></button>
+                              {% endfor %}
+                            </div>
+                            <div class="carousel-inner">
+                              {% for image in clothing.images.all %}
+                              <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                <img src="{{ image.image_url }}" 
+                                     class="d-block" 
+                                     alt="{{ clothing.name }} - Foto {{ forloop.counter }}"
+                                     style="height: 580px; object-fit: contain; border-radius: 8px;">
+                                {% comment %} <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded">
+                                  <p>Foto {{ forloop.counter }} de {{ clothing.images.count }}</p>
+                                </div> {% endcomment %}
+                              </div>
+                              {% endfor %}
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{ clothing.id }}" data-bs-slide="prev">
+                              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                              <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carousel{{ clothing.id }}" data-bs-slide="next">
+                              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                              <span class="visually-hidden">Próximo</span>
+                            </button>
+                          </div>
+                        {% else %}
+                          <!-- Imagem única -->
+                          <img class="img-fluid d-block mb-3" 
+                               src="{{ clothing.images.first.image_url }}" 
+                               alt="{{ clothing.name }}"
+                               style="max-height: 580px; object-fit: contain; border-radius: 8px;" />
+                        {% endif %}
+                        
+                        {% if clothing.description %}
+                        <p class="text-center mb-3">{{ clothing.description }}</p>
+                        {% endif %}
+                        
+                        <div class="row">
+                          <div class="col-md-6">
+                            <ul class="list-unstyled">
+                              <li class="mb-2">
+                                <strong>Tamanho:</strong>
+                                <span class="badge bg-secondary ms-2">{{ clothing.size }}</span>
+                              </li>
+                              <li class="mb-2">
+                                <strong>Cor:</strong>
+                                <span class="badge bg-info ms-2">{{ clothing.color }}</span>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="col-md-6">
+                            <ul class="list-unstyled">
+                              <li class="mb-2">
+                                <strong>Categoria:</strong>
+                                <span class="badge bg-primary ms-2">{{ clothing.category }}</span>
+                              </li>
+                              <li class="mb-2">
+                                <strong>Valor:</strong>
+                                <span class="badge bg-success ms-2">R$ {{ clothing.value }}</span>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                        
+                        {% if clothing.images.count > 1 %}
+                        <div class="text-center mt-3">
+                          <small class="text-muted">
+                            <i class="fas fa-images"></i> {{ clothing.images.count }} fotos disponíveis
+                          </small>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="text-center mt-4">
+                          <button class="btn btn-primary btn-sm text-uppercase" data-bs-dismiss="modal" type="button">
+                            <i class="fas fa-xmark me-1"></i>
+                            fechar
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -71,8 +184,10 @@
             </div>
           </div>
         {% empty %}
-          <div>
-            <h1>Não há fotos cadastradas</h1>
+          <div class="col-12 text-center py-5">
+            <i class="fas fa-tshirt fa-5x text-muted mb-3"></i>
+            <h3 class="text-muted">Não há roupas com fotos cadastradas</h3>
+            <p class="text-muted">Adicione algumas roupas com imagens para visualizar o catálogo!</p>
           </div>
         {% endfor %}
       </div>

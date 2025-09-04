@@ -12,6 +12,7 @@ urlpatterns = [
     path('create-client/', include('managment.urls')),
     path('create-clothing/', include('managment.urls')),
     path('create-category/', include('managment.urls')),
+    path('create-account/', include('usuario.urls')),
 
     path('update/<int:pk>/', include('managment.urls')),
     path('update-client/<int:pk>/', include('managment.urls')),

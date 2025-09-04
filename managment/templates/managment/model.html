@@ -56,6 +56,13 @@
                 <a class="nav-link" href="/photos">Catalog</a>
               </li>
               {% if user.is_authenticated %}
+                {% comment %} Verifica se o usuário é admin para mostrar link do dashboard {% endcomment %}
+                {% comment %} {% if is_admin %} {% endcomment %}
+                  <li class="nav-item">
+                    <a class="nav-link" href="{% url 'dashboard' %}"><i class="fas fa-chart-bar"></i> Dashboard</a>
+                  </li>
+                {% comment %} {% endif %} {% endcomment %}
+                
                 <li class="nav-item">
                   <a class="nav-link" href="/clothing-list/">Gerenciar Roupas</a>
                 </li>

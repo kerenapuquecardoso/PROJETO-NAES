@@ -11040,8 +11040,10 @@ header.masthead .masthead-heading {
   text-align: center;
 }
 .portfolio-modal .modal-content h2, .portfolio-modal .modal-content .h2 {
-  font-size: 3rem;
-  line-height: 3rem;
+  font-size: 1.2rem; /* Ainda menor */
+  line-height: 1.4rem;
+  margin-bottom: 0.5rem; /* Espaçamento mínimo */
+  color: #333;
 }
 .portfolio-modal .modal-content p.item-intro {
   font-style: italic;
@@ -11313,4 +11315,208 @@ section#contact form#contactForm :-ms-input-placeholder {
   text-align: center;
   font-size: 0.9rem;
   font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* Estilos customizados para listagem de roupas */
+.clothing-image-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clothing-thumbnail {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+  transition: transform 0.2s ease;
+}
+
+.clothing-thumbnail:hover {
+  transform: scale(1.05);
+  border-color: #0d6efd;
+}
+
+.images-count-btn {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.carousel-item img {
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-carousel {
+  max-height: 500px;
+}
+
+.table th {
+  vertical-align: middle;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Estilos para o catálogo de fotos */
+.portfolio-item img {
+  transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.02);
+}
+
+.portfolio-hover-content {
+  transition: all 0.3s ease;
+}
+
+.portfolio-hover-content p {
+  font-size: 0.9rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Customizações específicas para o modal do portfólio - margem mínima */
+.portfolio-modal .modal-dialog {
+  margin: 1rem auto;
+  max-width: 500px; /* Tamanho baseado na imagem + margem pequena */
+  width: auto; /* Ajusta automaticamente ao conteúdo */
+}
+
+.portfolio-modal .modal-content {
+  padding: 1rem; /* Margem pequena uniforme */
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Ajustes específicos para o container e row do modal */
+.portfolio-modal .container {
+  max-width: none; /* Remove limitação de largura */
+  padding: 0; /* Remove padding extra */
+}
+
+.portfolio-modal .row {
+  margin: 0; /* Remove margens da row */
+}
+
+.portfolio-modal .col-md-6 {
+  max-width: 100%; /* Usa toda a largura disponível */
+  padding: 0; /* Remove padding da coluna */
+}
+
+.portfolio-modal .modal-body {
+  padding: 0; /* Remove padding duplicado */
+}
+
+/* Melhorias nos botões do carrossel */
+.carousel-control-prev,
+.carousel-control-next {
+  opacity: 0.8 !important; /* Aumenta opacidade de 0.5 para 0.8 */
+  width: 10% !important; /* Reduz a largura dos botões */
+  background: rgba(0, 0, 0, 0.3) !important; /* Adiciona fundo semi-transparente */
+  border-radius: 0 8px 8px 0; /* Bordas arredondadas */
+  backdrop-filter: blur(5px); /* Efeito blur no fundo */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Adiciona sombra */
+  transition: all 0.3s ease !important;
+}
+
+.carousel-control-prev {
+  border-radius: 0 8px 8px 0;
+  left: 10px;
+}
+
+.carousel-control-next {
+  border-radius: 8px 0 0 8px;
+  right: 10px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1 !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  transform: scale(1.05);
+}
+
+/* Melhoria nos ícones dos botões */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 30px !important;
+  height: 30px !important;
+  background-size: 20px 20px !important;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Melhorias nos indicadores do carrossel */
+.carousel-indicators {
+  bottom: -50px; /* Move os indicadores para baixo da imagem */
+  margin-bottom: 0;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators .active {
+  background-color: #8f7fec;
+  border-color: #8f7fec;
+  transform: scale(1.2);
+}
+
+/* Ajustes para imagens do carrossel - tamanho natural com margem */
+.portfolio-modal .carousel-item img {
+  max-height: 400px; /* Altura adequada para boa visualização */
+  width: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Ajuste para imagens únicas - mesmo tamanho do carrossel */
+.portfolio-modal .img-fluid {
+  max-height: 400px !important;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Regras extras para compactar ainda mais */
+.portfolio-modal .carousel-indicators {
+  bottom: -30px; /* Menor espaçamento dos indicadores */
+}
+
+.portfolio-modal .badge {
+  font-size: 0.7rem; /* Badges menores */
+  padding: 0.2rem 0.4rem;
+}
+
+.portfolio-modal p {
+  margin-bottom: 0.5rem; /* Parágrafos mais compactos */
+  font-size: 0.9rem;
+}
+
+/* Simplificação dos espaçamentos */
+.portfolio-modal .text-center.mt-3,
+.portfolio-modal .text-center.mt-4 {
+  margin-top: 0.75rem !important; /* Margem natural */
+}
+
+.portfolio-modal .list-unstyled li {
+  margin-bottom: 0.5rem; /* Espaçamento natural */
+}
+
+.portfolio-modal .btn-xl {
+  padding: 0.75rem 1.25rem; /* Botão com tamanho adequado */
+  font-size: 0.875rem;
 }

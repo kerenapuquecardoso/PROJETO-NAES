@@ -1,0 +1,254 @@
+{% extends 'managment/model.html' %}
+{% load static %}
+
+{% block conteudo %}
+  <!-- Dashboard Section para Admins -->
+  <section id="dashboard" class="page-section" style="padding: 4rem 0;">
+    <div class="container">
+      
+      <!-- Boas-vindas Admin -->
+      <div class="row text-center mb-5">
+        <div class="col-12">
+          <h2 class="section-heading text-uppercase">Dashboard do Administrador</h2>
+          <h3 class="section-subheading text-muted">Bem-vindo, {{ user_admin.name }}!</h3>
+        </div>
+      </div>
+      
+      <!-- Estatísticas Pessoais -->
+      <div class="row text-center mb-5">
+        <div class="col-md-4 col-sm-6 mb-4">
+          <div class="card bg-success text-white h-100">
+            <div class="card-body">
+              <i class="fas fa-tshirt fa-3x mb-3"></i>
+              <h4 class="card-title">{{ minhas_roupas_count }}</h4>
+              <p class="card-text">Minhas Roupas</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6 mb-4">
+          <div class="card bg-info text-white h-100">
+            <div class="card-body">
+              <i class="fas fa-tags fa-3x mb-3"></i>
+              <h4 class="card-title">{{ minhas_categorias_count }}</h4>
+              <p class="card-text">Minhas Categorias</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-6 mb-4">
+          <div class="card bg-warning text-white h-100">
+            <div class="card-body">
+              <i class="fas fa-calendar-week fa-3x mb-3"></i>
+              <h4 class="card-title">{{ roupas_esta_semana }}</h4>
+              <p class="card-text">Roupas esta Semana</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estatísticas Gerais -->
+      <div class="row text-center mb-5">
+        <div class="col-12">
+          <h3 class="section-heading">Estatísticas Gerais do Sistema</h3>
+        </div>
+      </div>
+      
+      <div class="row text-center mb-5">
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+              <i class="fas fa-tshirt fa-3x mb-3"></i>
+              <h4 class="card-title">{{ total_roupas }}</h4>
+              <p class="card-text">Total de Roupas</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card bg-success text-white h-100">
+            <div class="card-body">
+              <i class="fas fa-tags fa-3x mb-3"></i>
+              <h4 class="card-title">{{ total_categorias }}</h4>
+              <p class="card-text">Total de Categorias</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card bg-info text-white h-100">
+            <div class="card-body">
+              <i class="fas fa-users fa-3x mb-3"></i>
+              <h4 class="card-title">{{ total_admins }}</h4>
+              <p class="card-text">Administradores</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="card bg-warning text-white h-100">
+            <div class="card-body">
+              <i class="fas fa-user-friends fa-3x mb-3"></i>
+              <h4 class="card-title">{{ total_clientes }}</h4>
+              <p class="card-text">Clientes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estatísticas de Preços -->
+      {% if estatisticas_precos %}
+      <div class="row mb-5">
+        <div class="col-12">
+          <h3 class="text-center mb-4">Estatísticas de Preços</h3>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <h5 class="card-title text-success">Preço Médio</h5>
+              <h4 class="text-success">R$ {{ estatisticas_precos.preco_medio|floatformat:2|default:"0,00" }}</h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <h5 class="card-title text-danger">Preço Máximo</h5>
+              <h4 class="text-danger">R$ {{ estatisticas_precos.preco_maximo|floatformat:2|default:"0,00" }}</h4>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <h5 class="card-title text-primary">Preço Mínimo</h5>
+              <h4 class="text-primary">R$ {{ estatisticas_precos.preco_minimo|floatformat:2|default:"0,00" }}</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="row">
+        <!-- Últimas Roupas Adicionadas -->
+        <div class="col-lg-6 mb-4">
+          <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0">
+                <i class="fas fa-clock"></i> Últimas Roupas Adicionadas
+              </h5>
+            </div>
+            <div class="card-body">
+              {% if ultimas_roupas %}
+                {% for roupa in ultimas_roupas %}
+                <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                  <div>
+                    <strong>{{ roupa.name }}</strong><br>
+                    <small class="text-muted">{{ roupa.category.name }} - Por: {{ roupa.admin.name }}</small>
+                  </div>
+                  <span class="badge bg-success">R$ {{ roupa.value }}</span>
+                </div>
+                {% endfor %}
+                <div class="mt-3">
+                  <a href="{% url 'clothing-list' %}" class="btn btn-outline-primary btn-sm">Ver todas</a>
+                </div>
+              {% else %}
+                <p class="text-muted">Nenhuma roupa cadastrada ainda.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorias Mais Populares -->
+        <div class="col-lg-6 mb-4">
+          <div class="card h-100">
+            <div class="card-header bg-success text-white">
+              <h5 class="mb-0">
+                <i class="fas fa-star"></i> Categorias Mais Populares
+              </h5>
+            </div>
+            <div class="card-body">
+              {% if categorias_populares %}
+                {% for categoria in categorias_populares %}
+                <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                  <div>
+                    <strong>{{ categoria.name }}</strong><br>
+                    <small class="text-muted">Criada por: {{ categoria.admin.name }}</small>
+                  </div>
+                  <span class="badge bg-primary">{{ categoria.total_roupas }} roupa{{ categoria.total_roupas|pluralize:"s" }}</span>
+                </div>
+                {% endfor %}
+              {% else %}
+                <p class="text-muted">Nenhuma categoria com roupas ainda.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel Administrativo Pessoal -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="card border-warning">
+            <div class="card-header bg-warning text-dark">
+              <h5 class="mb-0">
+                <i class="fas fa-user-cog"></i> Seu Painel Administrativo
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-4 text-center">
+                  <h6>Suas Roupas</h6>
+                  <h4 class="text-primary">{{ minhas_roupas_count }}</h4>
+                  <a href="{% url 'clothing-list' %}" class="btn btn-outline-primary btn-sm">Gerenciar</a>
+                </div>
+                <div class="col-md-4 text-center">
+                  <h6>Suas Categorias</h6>
+                  <h4 class="text-success">{{ minhas_categorias_count }}</h4>
+                  <a href="{% url 'category-list' %}" class="btn btn-outline-success btn-sm">Gerenciar</a>
+                </div>
+                <div class="col-md-4 text-center">
+                  <h6>Ações Rápidas</h6>
+                  <div class="d-flex flex-column gap-2">
+                    <a href="{% url 'create-clothing' %}" class="btn btn-primary btn-sm">Nova Roupa</a>
+                    <a href="{% url 'create-category' %}" class="btn btn-success btn-sm">Nova Categoria</a>
+                  </div>
+                </div>
+              </div>
+              
+              {% if minhas_ultimas_roupas %}
+              <hr>
+              <h6>Suas Últimas Roupas:</h6>
+              {% for roupa in minhas_ultimas_roupas %}
+                <span class="badge bg-secondary me-1 mb-1">{{ roupa.name }}</span>
+              {% endfor %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admins Mais Ativos -->
+      {% if admins_ativos %}
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header bg-info text-white">
+              <h5 class="mb-0">
+                <i class="fas fa-trophy"></i> Administradores Mais Ativos
+              </h5>
+            </div>
+            <div class="card-body">
+              {% for admin in admins_ativos %}
+              <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                <div>
+                  <strong>{{ admin.name }}</strong><br>
+                  <small class="text-muted">{{ admin.total_roupas }} roupas | {{ admin.total_categorias }} categorias</small>
+                </div>
+                <span class="badge bg-info">{{ admin.total_roupas }} itens</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </section>
+{% endblock %}
